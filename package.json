@@ -1,0 +1,84 @@
+{
+  "name": "node-nuget",
+  "displayName": "Node Packages",
+  "description": "Browse installed npm dependencies, compare releases and upgrade packages in VS Code or the terminal.",
+  "version": "0.1.0",
+  "publisher": "node-nuget",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20",
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "npm",
+    "dependencies",
+    "packages",
+    "nuget"
+  ],
+  "main": "./dist/extension.cjs",
+  "bin": {
+    "node-nuget": "./bin/node-nuget.js"
+  },
+  "files": [
+    "bin",
+    "src/core.js",
+    "src/cli.js",
+    "dist",
+    "media"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "nodeNuget.open",
+        "title": "Node Packages: Open Package Manager",
+        "icon": "$(package)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "nodeNuget.open",
+          "when": "resourceFilename == package.json",
+          "group": "navigation@9"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "nodeNuget.open",
+          "when": "resourceFilename == package.json",
+          "group": "navigation@5"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "vscode:prepublish": "npm run build",
+    "prepack": "npm run build",
+    "test": "node --test test/*.test.js",
+    "vsix": "vsce package --allow-missing-repository --no-dependencies --out artifacts/node-nuget.vsix",
+    "package": "npm run vsix && npm pack --pack-destination artifacts",
+    "test:ui": "npm run build && node test/vscode.cjs"
+  },
+  "dependencies": {
+    "cross-spawn": "^7.1.2",
+    "semver": "^7.8.6"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0"
+  },
+  "private": true
+}

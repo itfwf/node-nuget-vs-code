@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src {{source}}; style-src {{source}}; script-src 'nonce-{{nonce}}'">
+  <link rel="stylesheet" href="{{media}}/style.css">
+  <title>Node Packages</title>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 22 7.5v10L12 23 2 17.5v-10Z M2 7.5l10 5.4 10-5.4M12 13v10M7 4.7l10 5.5v4.3"/></symbol>
+    <symbol id="folderIcon" viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l3 3h7q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/></symbol>
+    <symbol id="cycle" viewBox="0 0 24 24"><path d="M21 5v6h-6M3 19v-6h6M4 8a9 9 0 0 1 17 2M3 14a9 9 0 0 0 17 2"/></symbol>
+    <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/></symbol>
+    <symbol id="logIcon" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header>
+    <img alt="" src="{{media}}/package.svg" width="22" height="22">
+    <h1>Node Packages</h1>
+    <div class="project"><svg><use href="#folderIcon"/></svg><select id="folder" aria-label="Project"></select></div>
+    <span class="space"></span>
+    <button id="log" title="Show npm activity log"><svg><use href="#logIcon"/></svg><span>Log</span></button>
+    <button id="refresh" title="Refresh packages" aria-label="Refresh packages"><svg><use href="#cycle"/></svg></button>
+  </header>
+  <div class="tools">
+    <div class="search"><svg><use href="#find"/></svg><input id="query" type="search" aria-label="Search packages" placeholder="Search installed packages"></div>
+    <label><input id="pre" type="checkbox">Prerelease</label>
+  </div>
+  <nav aria-label="Package views">
+    <button data-tab="installed" aria-pressed="true">Installed <span id="total"></span></button>
+    <button data-tab="updates">Updates <span id="updates"></span></button>
+    <button data-tab="discover">Discover</button>
+    <span class="space"></span><small id="status" role="status">Reading project…</small>
+  </nav>
+  <div id="notice" role="alert" hidden></div>
+  <main>
+    <section id="list" aria-label="Packages"></section>
+    <aside id="detail" aria-label="Package details"></aside>
+  </main>
+  <script nonce="{{nonce}}" src="{{media}}/app.js"></script>
+</body>
+</html>
